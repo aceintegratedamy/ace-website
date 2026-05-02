@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACE Integrated Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f5f3f3;
+    --light: #ede8e8;
+    --mid: #a89898;
+    --dark: #111010;
+    --accent: #b81c1c;
+    --accent-light: #d42a2a;
+    --text: #1a1818;
+    --text-muted: #6b5e5e;
+    --border: rgba(30,10,10,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .logo-ace {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    font-weight: 400;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--white) !important;
+    background: var(--accent) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--accent-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 10rem 4rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: #1a0f0f;
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover { border-color: var(--text); }
+
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .hero-cell {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-cell:hover { background: rgba(255,255,255,0.08); }
+  .hero-cell .cell-num { color: #e05555; }
+  .hero-cell .cell-label { color: rgba(255,255,255,0.85); }
+  .hero-cell .cell-desc { color: rgba(255,255,255,0.45); }
+
+  .cell-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .cell-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .cell-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; }
+
+  .section-header {
+    margin-bottom: 4rem;
+    max-width: 580px;
+  }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover { background: var(--off-white); }
+
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--light);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-icon {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 1.25rem;
+    color: var(--accent);
+  }
+
+  .service-card h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .service-tag:hover { text-decoration: underline; }
+
+  /* WHY */
+  .why { background: var(--off-white); }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+
+  .why-item {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .why-item:first-child { border-top: 1px solid var(--border); }
+
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--mid);
+    padding-top: 0.2rem;
+  }
+
+  .why-item h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .why-item p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .why-visual {
+    background: #111010;
+    padding: 3.5rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .why-visual-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .why-visual p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.15);
+    margin-top: auto;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.05);
+    padding: 1.5rem;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: white;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+
+  /* INDUSTRIES */
+  .industries { background: var(--white); }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .industry-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .industry-card:hover {
+    border-color: var(--accent);
+    background: var(--off-white);
+  }
+
+  .industry-card h3 {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .industry-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: #111010;
+    padding: 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .cta-section h2 em { font-style: italic; color: rgba(255,255,255,0.5); }
+
+  .cta-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .cta-form input,
+  .cta-form textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.85rem 1rem;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    border-radius: 2px;
+    width: 100%;
+    outline: none;
+  }
+
+  .cta-form input::placeholder,
+  .cta-form textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .cta-form input:focus,
+  .cta-form textarea:focus { border-color: rgba(255,255,255,0.35); }
+
+  .cta-form textarea { resize: vertical; min-height: 90px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-white {
+    background: white;
+    color: var(--dark);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    font-weight: 500;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+  }
+
+  .btn-white:hover { opacity: 0.85; }
+
+  /* FOOTER */
+  footer {
+    background: var(--off-white);
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo .logo-ace { font-size: 1.1rem; }
+  .footer-info { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover { color: var(--text); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--mid);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.25s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.4s; opacity: 0; }
+  .fade-up-4 { animation-delay: 0.55s; opacity: 0; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 1.25rem 2rem; }
+    .hero, section, .cta-section { padding-left: 2rem; padding-right: 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero::before { display: none; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .why-layout { grid-template-columns: 1fr; }
+    .industries-grid { grid-template-columns: 1fr 1fr; }
+    .cta-section { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-right { align-items: flex-start; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .industries-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-ace">ACE</span>
+    <span class="logo-sub">Integrated Technology</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow fade-up fade-up-1">Commercial Construction & Renovation</p>
+    <h1 class="fade-up fade-up-2">
+      Technology<br>
+      <em>Integrated</em><br>
+      from the Ground Up
+    </h1>
+    <p class="hero-desc fade-up fade-up-3">
+      We partner with general contractors and developers to install low voltage systems — structured cabling, AV, and surveillance — during new construction and renovation projects, on schedule and ready for occupancy.
+    </p>
+    <div class="hero-actions fade-up fade-up-4">
+      <a href="#contact" class="btn-primary">Request a Consultation</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-visual fade-up fade-up-3">
+    <div class="hero-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="hero-cell">
+        <div class="cell-num">100%</div>
+        <div class="cell-label">On-Time Delivery</div>
+        <div class="cell-desc">Every project completed on schedule</div>
+      </div>
+      <div class="hero-cell">
+        <div class="cell-num">100%</div>
+        <div class="cell-label">Fully Insured</div>
+        <div class="cell-desc">Certified technicians on every job site</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <p class="section-eyebrow">What We Do</p>
+    <h2 class="section-title">Three disciplines.<br><em>Built for construction.</em></h2>
+  </div>
+  <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="service-card">
+      <div class="service-number">01</div>
+      <h3>Data & Structured Cabling</h3>
+      <p>Cat6/6A, fiber optic, and structured cabling installed during rough-in and trim-out phases. Server rooms, IDF/MDF buildouts, and certified patch panel management — ready for occupancy.</p>
+      <span class="service-tag">Learn more →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-number">02</div>
+      <h3>Audio Visual</h3>
+      <p>Boardrooms, digital signage, huddle rooms, and large-format display systems. We coordinate with GCs during construction to ensure clean, concealed AV infrastructure from day one.</p>
+      <span class="service-tag">Learn more →</span>
+    </div>
+    <div class="service-card">
+      <div class="service-number">03</div>
+      <h3>Surveillance & Security</h3>
+      <p>IP camera systems, NVR/DVR configuration, and remote monitoring. Designed and roughed-in during construction for seamless, code-compliant security on handover.</p>
+      <span class="service-tag">Learn more →</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-layout">
+    <div>
+      <div class="section-header">
+        <p class="section-eyebrow">Why ACE</p>
+        <h2 class="section-title">Your low voltage<br><em>subcontractor of choice.</em></h2>
+      </div>
+      <ul class="why-list">
+        <li class="why-item">
+          <span class="why-num">01</span>
+          <div>
+            <h4>Construction-Phase Coordination</h4>
+            <p>We work directly with GCs and project managers, attending site meetings and coordinating rough-in schedules to keep your project on track.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">02</span>
+          <div>
+            <h4>New Build & Renovation Experience</h4>
+            <p>From ground-up commercial construction to occupied tenant renovations, we adapt our process to the unique demands of each project type.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">03</span>
+          <div>
+            <h4>Clean, Documented Installations</h4>
+            <p>Every system is labeled, tested, and documented before turnover — so the end client receives infrastructure that's ready to use on day one.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">04</span>
+          <div>
+            <h4>On-Time, On-Budget</h4>
+            <p>We understand construction timelines. Clear scopes, honest pricing, and proactive communication — no surprises at closeout.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="why-visual-title">The low voltage partner built for the job site</div>
+      <p>General contractors trust ACE Integrated Technology to show up, coordinate, and deliver — whether it's a ground-up office build, a healthcare renovation, or a multi-tenant retail fit-out.</p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">On-Time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Fully Insured</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+  <div class="section-header">
+    <p class="section-eyebrow">Project Types</p>
+    <h2 class="section-title">New builds and renovations<br><em>across every sector.</em></h2>
+  </div>
+  <div class="industries-grid">
+    <div class="industry-card">
+      <h3>Corporate Office</h3>
+      <p>Ground-up office construction and tenant improvement projects — cabling and AV installed during build-out.</p>
+    </div>
+    <div class="industry-card">
+      <h3>Healthcare</h3>
+      <p>Hospital expansions, medical office renovations, and clinic build-outs with compliant data and surveillance infrastructure.</p>
+    </div>
+    <div class="industry-card">
+      <h3>Education</h3>
+      <p>New school construction and campus renovation projects — classroom AV, campus cabling, and IP surveillance systems.</p>
+    </div>
+    <div class="industry-card">
+      <h3>Retail & Hospitality</h3>
+      <p>Tenant fit-outs, hotel renovations, and retail construction requiring AV, surveillance, and network infrastructure.</p>
+    </div>
+    <div class="industry-card">
+      <h3>Warehouse & Industrial</h3>
+      <p>New construction and facility upgrades with ruggedized cabling, surveillance, and intercom systems built for demanding environments.</p>
+    </div>
+    <div class="industry-card">
+      <h3>Government & Municipal</h3>
+      <p>Public building renovations and new facilities requiring secure, documented, code-compliant low voltage installations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<div class="cta-section" id="contact">
+  <div>
+    <h2>Ready to start your <em>next project?</em></h2>
+  </div>
+  <div class="cta-form">
+    <div class="form-row">
+      <input type="text" placeholder="Your name">
+      <input type="text" placeholder="Company">
+    </div>
+    <div class="form-row">
+      <input type="email" placeholder="Email address">
+      <input type="tel" placeholder="Phone number">
+    </div>
+    <textarea placeholder="Tell us about your project — scope, location, and timeline..."></textarea>
+    <button class="btn-white">Send Message</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo">
+      <span class="logo-ace">ACE</span>
+      <span class="logo-sub">Integrated Technology</span>
+    </div>
+    <p class="footer-info">aceintegratedtechnology.com &nbsp;·&nbsp; Fully Insured</p>
+  </div>
+  <div class="footer-right">
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2026 ACE Integrated Technology. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
